@@ -387,8 +387,9 @@ impl Engine {
             .arg(format!("--input-ipc-server={}", socket.display()));
         if youtube {
             command.args(["--ytdl=yes","--ytdl-format=bestaudio","--keep-open=yes","--sid=no","--ytdl-raw-options=ignore-config=,no-plugin-dirs=,no-remote-components=,no-playlist=,socket-timeout=10,retries=1,extractor-retries=1"]);
+            // YouTube HLS can advertise audio only in a separate rendition of the master playlist.
             command.arg(format!(
-                "--script-opts=ytdl_hook-ytdl_path={},ytdl_hook-force_all_formats=no",
+                "--script-opts=ytdl_hook-ytdl_path={},ytdl_hook-force_all_formats=no,ytdl_hook-use_manifests=yes",
                 std::env::current_exe()
                     .map_err(|e| e.to_string())?
                     .display()

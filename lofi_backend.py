@@ -528,7 +528,7 @@ class Player:
         if youtube:
             args.remove('--ytdl=no')
             args += ['--ytdl=yes', '--ytdl-format=bestaudio', '--keep-open=yes', '--sid=no',
-                     '--script-opts=ytdl_hook-ytdl_path=' + shutil.which('yt-dlp') + ',ytdl_hook-force_all_formats=no',
+                     '--script-opts=ytdl_hook-ytdl_path=' + shutil.which('yt-dlp') + ',ytdl_hook-force_all_formats=no,ytdl_hook-use_manifests=yes',
                      '--ytdl-raw-options=ignore-config=,no-plugin-dirs=,no-remote-components=,no-playlist=,socket-timeout=10,retries=1,extractor-retries=1']
             if position > 0:
                 args.append('--start=' + str(position))

@@ -147,6 +147,9 @@ class YoutubeIntegrationTest(unittest.TestCase):
         self.action('start', 'lofi-girl-test')
         self.wait_for(lambda: self.status()['main_state'] == 'playing')
         self.assertEqual(self.status()['category'], 'youtube')
+        # Live HLS may expose audio only through the master playlist.
+        opts = self.prop('main', 'options/script-opts')
+        self.assertEqual(opts.get('ytdl_hook-use_manifests'), 'yes')
         self.assertTrue(self.status()['voice_available'])
         self.assertFalse(self.status()['mix'])
         self.action('bg', 'voice-changelog')
